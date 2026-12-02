@@ -1,131 +1,667 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier — Préproduction cinéma</title>
 
-\<html lang="fr">
-\<head>
-\<meta charset="UTF-8">
-\<meta name="viewport" content="width=device-width, initial-scale=1.0">
-\<title>Atelier — Préproduction cinéma\</title>
-\<style>
-\:root{--bg:#0c0d12;--panel:#151720;--border:#292d3b;--text:#f3f4f8;--muted:#9298aa;--accent:#9b7bff}
-\*{box-sizing\:border-box}
-body{margin:0;background\:var(--bg);color\:var(--text);font-family\:Arial,sans-serif}
-.app{display\:flex;min-height:100vh}
-aside{width:245px;background:#101119;padding:25px 16px;border-right:1px solid var(--border);flex-shrink:0}
-.brand{font-size:23px;font-weight\:bold;padding:10px;margin-bottom:35px}
-.brand span{color\:var(--accent)}
-.label{font-size:10px;color:#777f92;letter-spacing:1.5px;margin:20px 10px 10px}
-nav button{display\:block;width:100%;text-align\:left;background\:none;border:0;color:#aeb3c2;padding:12px;border-radius:8px;cursor\:pointer;margin-bottom:4px}
-nav button\:hover,nav button.active{background:#242036;color\:white}
-main{padding:40px;flex:1;max-width:1400px}
-h1{font-size:35px;margin:10px 0}
-h2{font-size:19px}
-.subtitle{color\:var(--muted);font-size:14px}
-.eyebrow{color\:var(--accent);font-size:11px;letter-spacing:2px;text-transform\:uppercase}
-.topbar{display\:flex;justify-content\:space-between;align-items\:center;margin-bottom:35px;gap:15px}
-button.primary{background\:linear-gradient(120deg,#9b7bff,#6245ce);color\:white;border:0;padding:12px 17px;border-radius:8px;font-weight\:bold;cursor\:pointer}
-.stats{display\:grid;grid-template-columns\:repeat(3,1fr);gap:15px;margin-bottom:35px}
-.stat,.card,.module{background\:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px}
-.stat small,.muted{color\:var(--muted)}
-.stat strong{display\:block;font-size:27px;margin-top:10px}
-.projects,.modules{display\:grid;grid-template-columns\:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.card{transition:.2s}
-.card\:hover,.module\:hover{border-color\:var(--accent);transform\:translateY(-2px)}
-.card h3{font-size:16px}
-.card p{font-size:12px;color\:var(--muted)}
-.module{cursor\:pointer;background\:var(--panel);color\:white;text-align\:left}
-.module .icon{font-size:24px;margin-bottom:15px}
-.module strong{display\:block;margin-bottom:6px}
-.module small{color\:var(--muted)}
-.view{display\:none}
-.view\.active{display\:block}
-.editor{width:100%;height:65vh;background\:var(--panel);color\:white;border:1px solid var(--border);border-radius:10px;padding:22px;font:14px/1.8 monospace;resize\:vertical}
-.toolbar{display\:flex;gap:10px;margin:20px 0}
-.secondary{background\:var(--panel);border:1px solid var(--border);color\:white;padding:10px 13px;border-radius:8px;cursor\:pointer}
-.notice{padding:15px;background:#191a26;border:1px solid var(--border);border-radius:9px;color\:var(--muted);font-size:12px;margin-top:25px;line-height:1.6}
-.empty{padding:20px;color\:var(--muted);border:1px dashed var(--border);border-radius:10px}
-.modal{display\:none;position\:fixed;inset:0;background:#000b;place-items\:center;padding:20px}
-.modal.open{display\:grid}
-.modal-box{background\:var(--panel);padding:25px;border:1px solid var(--border);border-radius:12px;width\:min(420px,100%)}
-.modal input{display\:block;width:100%;padding:12px;margin:12px 0;background:#0c0d12;color\:white;border:1px solid var(--border);border-radius:7px}
-@media(max-width:750px){.app{display\:block}aside{width:100%;padding:12px}nav{display\:flex;overflow\:auto}nav button{white-space\:nowrap;width\:auto}aside .label{display\:none}main{padding:22px 15px}.stats{grid-template-columns:1fr}.topbar{align-items\:flex-start}.topbar h1{font-size:26px}}
-\</style>
-\</head>
-\<body>
-\<div class="app">
-\<aside>
-\<div class="brand">\<span>◈\</span> atelier\</div>
-\<div class="label">ESPACE DE TRAVAIL\</div>
-\<nav>
-\<button class="active" data-page="dashboard">⌂ Tableau de bord\</button>
-\<button data-page="projects">▣ Mes projets\</button>
-\</nav>
-\<div class="label">PRODUCTION\</div>
-\<nav>
-\<button data-page="script">▤ Scénario\</button>
-\<button data-page="beats">▦ Beat Board\</button>
-\<button data-page="storyboard">▧ Storyboard\</button>
-\<button data-page="breakdown">⌕ Dépouillement\</button>
-\<button data-page="schedule">▦ Planning\</button>
-\</nav>
-\<div class="notice">ATELIER · VERSION 0.1\<br>Votre espace de préproduction cinéma.\</div>
-\</aside>
-
-\<main> \<section class="view active" id="dashboard"> \<div class="topbar"> \<div>\<div class="eyebrow">Votre espace de travail\</div>\<h1>Bienvenue dans Atelier.\</h1>\<div class="subtitle">De la première idée au dernier jour de tournage.\</div>\</div> \<button class="primary" onclick="openModal()">＋ Nouveau projet\</button> \</div> \<div class="stats"> \<div class="stat">\<small>Projets enregistrés\</small>\<strong id="count">0\</strong>\</div> \<div class="stat">\<small>Outils de production\</small>\<strong>6\</strong>\</div> \<div class="stat">\<small>Stockage\</small>\<strong style="font-size:18px;color:#6ed6a0">Local\</strong>\</div> \</div> \<h2>Projets récents\</h2> \<div class="projects" id="recent">\</div> \<h2 style="margin-top:35px">Outils de préproduction\</h2> \<div class="modules"> \<button class="module" data-target="script">\<div class="icon">📝\</div>\<strong>Scénario\</strong>\<small>Écriture et structure du film\</small>\</button> \<button class="module" data-target="beats">\<div class="icon">🗂️\</div>\<strong>Beat Board\</strong>\<small>Organiser les idées\</small>\</button> \<button class="module" data-target="storyboard">\<div class="icon">🎞️\</div>\<strong>Storyboard\</strong>\<small>Prévisualiser les plans\</small>\</button> \<button class="module" data-target="breakdown">\<div class="icon">📋\</div>\<strong>Dépouillement\</strong>\<small>Préparer les scènes\</small>\</button> \<button class="module" data-target="schedule">\<div class="icon">📅\</div>\<strong>Planning\</strong>\<small>Organiser le tournage\</small>\</button> \</div> \<div class="notice">Atelier est actuellement en version locale. La connexion à Appwrite sera intégrée dans la prochaine étape pour synchroniser vos projets en ligne.\</div> \</section>
-
-\<section class="view" id="projects"> \<div class="topbar">\<div>\<div class="eyebrow">Production\</div>\<h1>Mes projets\</h1>\<div class="subtitle">Tous vos films et productions.\</div>\</div>\<button class="primary" onclick="openModal()">＋ Nouveau projet\</button>\</div> \<div class="projects" id="allProjects">\</div> \</section>
-
-\<section class="view" id="script"> \<div class="eyebrow">Écriture\</div>\<h1>Scénario\</h1>\<div class="subtitle">Écrivez votre scénario.\</div> \<div class="toolbar">\<button class="secondary" onclick="saveScript()">Enregistrer\</button>\<button class="secondary" onclick="insertText('\n\nINT. LIEU — JOUR\n\n')">＋ Nouvelle scène\</button>\<button class="secondary" onclick="insertText('\n\n              PERSONNAGE\n       Votre dialogue ici.\n')">＋ Dialogue\</button>\</div> \<textarea id="scriptEditor" class="editor" placeholder="INT. LIEU — JOUR
-
-Décrivez votre scène ici...">\</textarea>
-
-\<div class="notice">L'éditeur de scénario professionnel (pagination, marges, dialogues et export PDF) sera développé dans une prochaine version.\</div>
-\</section>
-
-\<section class="view" id="beats">\<div class="eyebrow">Développement\</div>\<h1>Beat Board\</h1>\<p class="subtitle">Structurez les moments importants de votre récit.\</p>\<div class="notice">Le tableau de cartes et son organisation seront développés prochainement.\</div>\</section>
-\<section class="view" id="storyboard">\<div class="eyebrow">Prévisualisation\</div>\<h1>Storyboard\</h1>\<p class="subtitle">Préparez visuellement vos plans.\</p>\<div class="notice">L'ajout d'images et l'organisation des plans seront développés prochainement.\</div>\</section>
-\<section class="view" id="breakdown">\<div class="eyebrow">Préparation\</div>\<h1>Dépouillement\</h1>\<p class="subtitle">Les éléments nécessaires à chaque scène.\</p>\<div class="modules">\<div class="module">\<div class="icon">🎭\</div>\<strong>Personnages\</strong>\<small>Rôles et distribution\</small>\</div>\<div class="module">\<div class="icon">📍\</div>\<strong>Lieux\</strong>\<small>Décors et tournage\</small>\</div>\<div class="module">\<div class="icon">🧰\</div>\<strong>Accessoires\</strong>\<small>Objets nécessaires\</small>\</div>\<div class="module">\<div class="icon">👕\</div>\<strong>Costumes\</strong>\<small>Tenues et changements\</small>\</div>\</div>\</section>
-\<section class="view" id="schedule">\<div class="eyebrow">Organisation\</div>\<h1>Planning\</h1>\<p class="subtitle">Organisez vos journées de tournage.\</p>\<div class="notice">Le calendrier de tournage et les feuilles de service seront développés prochainement.\</div>\</section>
-\</main>
-\</div>
-
-\<div class="modal" id="modal">
-\<form class="modal-box" id="projectForm">
-\<h2>Nouveau projet\</h2>
-\<input id="projectName" placeholder="Titre du film" required maxlength="70">
-\<input id="projectType" placeholder="Type de projet (court-métrage...)">
-\<div style="display\:flex;justify-content\:flex-end;gap:10px">\<button type="button" class="secondary" onclick="closeModal()">Annuler\</button>\<button class="primary">Créer\</button>\</div>
-\</form>
-\</div>
-
-\<script>
-const KEY="atelier_projects_v1";
-let projects=JSON.parse(localStorage.getItem(KEY)||"[]");
-const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"\&amp;","<":"\&lt;",">":"\&gt;",'"':"\&quot;","'":"\&#39;"}[c]));
-function persist(){localStorage.setItem(KEY,JSON.stringify(projects))}
-function render(){
-document.getElementById("count").textContent=projects.length;
-const html=projects.map(p=>\`\<article class="card">\<div style="font-size:24px">🎬\</div>\<h3>${escapeHTML(p.name)}\</h3>\<p>${escapeHTML(p.type||"Projet de film")}\</p>\<small class="muted">Créé le ${new Date(p.date).toLocaleDateString("fr-FR")}\</small>\</article>\`).join("");
-document.getElementById("recent").innerHTML=html||'\<div class="empty">Aucun projet pour le moment. Créez votre premier film !\</div>';
-document.getElementById("allProjects").innerHTML=html||'\<div class="empty">Vous n’avez pas encore de projet.\</div>';
+<style>
+:root {
+    --bg: #0c0d12;
+    --panel: #151720;
+    --border: #292d3b;
+    --text: #f3f4f8;
+    --muted: #9298aa;
+    --accent: #9b7bff;
 }
-function showPage(id){
-document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
-document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+
+* {
+    box-sizing: border-box;
 }
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-document.querySelectorAll("[data-target]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.target)));
-function openModal(){document.getElementById("modal").classList.add("open");document.getElementById("projectName").focus()}
-function closeModal(){document.getElementById("modal").classList.remove("open");document.getElementById("projectForm").reset()}
-document.getElementById("projectForm").addEventListener("submit",e=>{
-e.preventDefault();
-projects.unshift({id\:Date.now(),name\:document.getElementById("projectName").value.trim(),type\:document.getElementById("projectType").value.trim(),date\:new Date().toISOString()});
-persist();render();closeModal();showPage("projects");
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+aside {
+    width: 245px;
+    background: #101119;
+    padding: 25px 16px;
+    border-right: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: bold;
+    padding: 10px;
+    margin-bottom: 35px;
+}
+
+.brand span {
+    color: var(--accent);
+}
+
+.label {
+    font-size: 10px;
+    color: #777f92;
+    letter-spacing: 1.5px;
+    margin: 20px 10px 10px;
+}
+
+nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    color: #aeb3c2;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 4px;
+}
+
+nav button:hover,
+nav button.active {
+    background: #242036;
+    color: white;
+}
+
+main {
+    padding: 40px;
+    flex: 1;
+    max-width: 1400px;
+}
+
+h1 {
+    font-size: 35px;
+    margin: 10px 0;
+}
+
+h2 {
+    font-size: 19px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+button.primary {
+    background: linear-gradient(120deg, #9b7bff, #6245ce);
+    color: white;
+    border: 0;
+    padding: 12px 17px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.stat,
+.card,
+.module {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.stat small,
+.muted {
+    color: var(--muted);
+}
+
+.stat strong {
+    display: block;
+    font-size: 27px;
+    margin-top: 10px;
+}
+
+.projects,
+.modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.card {
+    transition: .2s;
+}
+
+.card:hover,
+.module:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.card h3 {
+    font-size: 16px;
+}
+
+.card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.module {
+    cursor: pointer;
+    background: var(--panel);
+    color: white;
+    text-align: left;
+}
+
+.module .icon {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.module strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.module small {
+    color: var(--muted);
+}
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+.editor {
+    width: 100%;
+    height: 65vh;
+    background: var(--panel);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    font: 14px/1.8 monospace;
+    resize: vertical;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.secondary {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 10px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.notice {
+    padding: 15px;
+    background: #191a26;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+.empty {
+    padding: 20px;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    place-items: center;
+    padding: 20px;
+}
+
+.modal.open {
+    display: grid;
+}
+
+.modal-box {
+    background: var(--panel);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    width: min(420px, 100%);
+}
+
+.modal input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    background: #0c0d12;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+@media(max-width:750px) {
+    .app {
+        display: block;
+    }
+
+    aside {
+        width: 100%;
+        padding: 12px;
+    }
+
+    nav {
+        display: flex;
+        overflow: auto;
+    }
+
+    nav button {
+        white-space: nowrap;
+        width: auto;
+    }
+
+    aside .label {
+        display: none;
+    }
+
+    main {
+        padding: 22px 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar h1 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside>
+    <div class="brand"><span>◈</span> atelier</div>
+
+    <div class="label">ESPACE DE TRAVAIL</div>
+
+    <nav>
+        <button class="active" data-page="dashboard">⌂ Tableau de bord</button>
+        <button data-page="projects">▣ Mes projets</button>
+    </nav>
+
+    <div class="label">PRODUCTION</div>
+
+    <nav>
+        <button data-page="script">▤ Scénario</button>
+        <button data-page="beats">▦ Beat Board</button>
+        <button data-page="storyboard">▧ Storyboard</button>
+        <button data-page="breakdown">⌕ Dépouillement</button>
+        <button data-page="schedule">▦ Planning</button>
+    </nav>
+
+    <div class="notice">
+        ATELIER · VERSION 0.1<br>
+        Votre espace de préproduction cinéma.
+    </div>
+</aside>
+
+<main>
+
+<section class="view active" id="dashboard">
+
+    <div class="topbar">
+        <div>
+            <div class="eyebrow">Votre espace de travail</div>
+            <h1>Bienvenue dans Atelier.</h1>
+            <div class="subtitle">De la première idée au dernier jour de tournage.</div>
+        </div>
+
+        <button class="primary" onclick="openModal()">＋ Nouveau projet</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <small>Projets enregistrés</small>
+            <strong id="count">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>Outils de production</small>
+            <strong>6</strong>
+        </div>
+
+        <div class="stat">
+            <small>Stockage</small>
+            <strong style="font-size:18px;color:#6ed6a0">Local</strong>
+        </div>
+    </div>
+
+    <h2>Projets récents</h2>
+    <div class="projects" id="recent"></div>
+
+    <h2 style="margin-top:35px">Outils de préproduction</h2>
+
+    <div class="modules">
+
+        <button class="module" data-target="script">
+            <div class="icon">📝</div>
+            <strong>Scénario</strong>
+            <small>Écriture et structure du film</small>
+        </button>
+
+        <button class="module" data-target="beats">
+            <div class="icon">🗂️</div>
+            <strong>Beat Board</strong>
+            <small>Organiser les idées</small>
+        </button>
+
+        <button class="module" data-target="storyboard">
+            <div class="icon">🎞️</div>
+            <strong>Storyboard</strong>
+            <small>Prévisualiser les plans</small>
+        </button>
+
+        <button class="module" data-target="breakdown">
+            <div class="icon">📋</div>
+            <strong>Dépouillement</strong>
+            <small>Préparer les scènes</small>
+        </button>
+
+        <button class="module" data-target="schedule">
+            <div class="icon">📅</div>
+            <strong>Planning</strong>
+            <small>Organiser le tournage</small>
+        </button>
+
+    </div>
+
+    <div class="notice">
+        Atelier est actuellement en version locale.
+        La connexion à Appwrite sera intégrée dans la prochaine étape
+        pour synchroniser vos projets en ligne.
+    </div>
+
+</section>
+
+<section class="view" id="projects">
+
+    <div class="topbar">
+        <div>
+            <div class="eyebrow">Production</div>
+            <h1>Mes projets</h1>
+            <div class="subtitle">Tous vos films et productions.</div>
+        </div>
+
+        <button class="primary" onclick="openModal()">＋ Nouveau projet</button>
+    </div>
+
+    <div class="projects" id="allProjects"></div>
+
+</section>
+
+<section class="view" id="script">
+
+    <div class="eyebrow">Écriture</div>
+    <h1>Scénario</h1>
+    <div class="subtitle">Écrivez votre scénario.</div>
+
+    <div class="toolbar">
+        <button class="secondary" onclick="saveScript()">Enregistrer</button>
+        <button class="secondary" onclick="insertText('\n\nINT. LIEU — JOUR\n\n')">＋ Nouvelle scène</button>
+        <button class="secondary" onclick="insertText('\n\n              PERSONNAGE\n       Votre dialogue ici.\n')">＋ Dialogue</button>
+    </div>
+
+    <textarea id="scriptEditor" class="editor" placeholder="INT. LIEU — JOUR
+
+Décrivez votre scène ici..."></textarea>
+
+    <div class="notice">
+        L'éditeur de scénario professionnel (pagination, marges,
+        dialogues et export PDF) sera développé dans une prochaine version.
+    </div>
+
+</section>
+
+<section class="view" id="beats">
+    <div class="eyebrow">Développement</div>
+    <h1>Beat Board</h1>
+    <p class="subtitle">Structurez les moments importants de votre récit.</p>
+    <div class="notice">Le tableau de cartes et son organisation seront développés prochainement.</div>
+</section>
+
+<section class="view" id="storyboard">
+    <div class="eyebrow">Prévisualisation</div>
+    <h1>Storyboard</h1>
+    <p class="subtitle">Préparez visuellement vos plans.</p>
+    <div class="notice">L'ajout d'images et l'organisation des plans seront développés prochainement.</div>
+</section>
+
+<section class="view" id="breakdown">
+
+    <div class="eyebrow">Préparation</div>
+    <h1>Dépouillement</h1>
+    <p class="subtitle">Les éléments nécessaires à chaque scène.</p>
+
+    <div class="modules">
+
+        <div class="module">
+            <div class="icon">🎭</div>
+            <strong>Personnages</strong>
+            <small>Rôles et distribution</small>
+        </div>
+
+        <div class="module">
+            <div class="icon">📍</div>
+            <strong>Lieux</strong>
+            <small>Décors et tournage</small>
+        </div>
+
+        <div class="module">
+            <div class="icon">🧰</div>
+            <strong>Accessoires</strong>
+            <small>Objets nécessaires</small>
+        </div>
+
+        <div class="module">
+            <div class="icon">👕</div>
+            <strong>Costumes</strong>
+            <small>Tenues et changements</small>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="view" id="schedule">
+    <div class="eyebrow">Organisation</div>
+    <h1>Planning</h1>
+    <p class="subtitle">Organisez vos journées de tournage.</p>
+    <div class="notice">Le calendrier de tournage et les feuilles de service seront développés prochainement.</div>
+</section>
+
+</main>
+</div>
+
+<div class="modal" id="modal">
+
+    <form class="modal-box" id="projectForm">
+
+        <h2>Nouveau projet</h2>
+
+        <input id="projectName" placeholder="Titre du film" required maxlength="70">
+
+        <input id="projectType" placeholder="Type de projet (court-métrage...)">
+
+        <div style="display:flex;justify-content:flex-end;gap:10px">
+            <button type="button" class="secondary" onclick="closeModal()">Annuler</button>
+            <button class="primary">Créer</button>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+const KEY = "atelier_projects_v1";
+
+let projects = JSON.parse(localStorage.getItem(KEY) || "[]");
+
+const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+}[c]));
+
+function persist() {
+    localStorage.setItem(KEY, JSON.stringify(projects));
+}
+
+function render() {
+
+    document.getElementById("count").textContent = projects.length;
+
+    const html = projects.map(p => `
+        <article class="card">
+            <div style="font-size:24px">🎬</div>
+            <h3>${escapeHTML(p.name)}</h3>
+            <p>${escapeHTML(p.type || "Projet de film")}</p>
+            <small class="muted">
+                Créé le ${new Date(p.date).toLocaleDateString("fr-FR")}
+            </small>
+        </article>
+    `).join("");
+
+    document.getElementById("recent").innerHTML =
+        html || '<div class="empty">Aucun projet pour le moment. Créez votre premier film !</div>';
+
+    document.getElementById("allProjects").innerHTML =
+        html || '<div class="empty">Vous n’avez pas encore de projet.</div>';
+}
+
+function showPage(id) {
+
+    document.querySelectorAll(".view").forEach(v => {
+        v.classList.toggle("active", v.id === id);
+    });
+
+    document.querySelectorAll("[data-page]").forEach(b => {
+        b.classList.toggle("active", b.dataset.page === id);
+    });
+}
+
+document.querySelectorAll("[data-page]").forEach(b => {
+    b.addEventListener("click", () => showPage(b.dataset.page));
 });
-function saveScript(){localStorage.setItem("atelier_script_v1",document.getElementById("scriptEditor").value);alert("Scénario enregistré !")}
-function insertText(text){const e=document.getElementById("scriptEditor");e.setRangeText(text,e.selectionStart,e.selectionEnd,"end");e.focus()}
-document.getElementById("scriptEditor").value=localStorage.getItem("atelier_script_v1")||"";
-render();
-\</script>
 
-\</body>
-\</html>
+document.querySelectorAll("[data-target]").forEach(b => {
+    b.addEventListener("click", () => showPage(b.dataset.target));
+});
+
+function openModal() {
+    document.getElementById("modal").classList.add("open");
+    document.getElementById("projectName").focus();
+}
+
+function closeModal() {
+    document.getElementById("modal").classList.remove("open");
+    document.getElementById("projectForm").reset();
+}
+
+document.getElementById("projectForm").addEventListener("submit", e => {
+
+    e.preventDefault();
+
+    projects.unshift({
+        id: Date.now(),
+        name: document.getElementById("projectName").value.trim(),
+        type: document.getElementById("projectType").value.trim(),
+        date: new Date().toISOString()
+    });
+
+    persist();
+    render();
+    closeModal();
+    showPage("projects");
+});
+
+function saveScript() {
+    localStorage.setItem(
+        "atelier_script_v1",
+        document.getElementById("scriptEditor").value
+    );
+
+    alert("Scénario enregistré !");
+}
+
+function insertText(text) {
+
+    const e = document.getElementById("scriptEditor");
+
+    e.setRangeText(
+        text,
+        e.selectionStart,
+        e.selectionEnd,
+        "end"
+    );
+
+    e.focus();
+}
+
+document.getElementById("scriptEditor").value =
+    localStorage.getItem("atelier_script_v1") || "";
+
+render();
+</script>
+
+</body>
+</html>
